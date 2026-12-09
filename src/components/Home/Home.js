@@ -1,4 +1,5 @@
 import "./Home.css";
+import profile from "../../assets/Home/sample.jpg";
 import cv from "../../assets/Home/Zeyad Mohsen.pdf";
 import { motion } from "framer-motion";
 function Home() {
@@ -42,6 +43,9 @@ function Home() {
                 GitHub
               </a>
             </div>
+          </div>
+          <div className="profile">
+            <img src={profile} alt="Zeyad Mohsen" />
           </div>
         </div>
       </div>
