@@ -80,6 +80,11 @@ function Work() {
                   <button onClick={() => handleDetails(project.id)}>
                     Details
                   </button>
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noreferrer">
+                      Live demo
+                    </a>
+                  )}
                   <a href={project.repo} target="_blank" rel="noreferrer">
                     Code
                   </a>
