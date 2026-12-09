@@ -1,6 +1,6 @@
 import "./Home.css";
 import profile from "../../assets/Home/sample.jpg";
-import cv from "../../assets/Home/Zeyad Mohsen.pdf";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 function Home() {
   return (
@@ -31,9 +31,9 @@ function Home() {
               Cairo University, based in Giza, Egypt.
             </p>
             <div className="actions">
-              <a href={cv} className="cv" download>
-                Download my CV
-              </a>
+              <Link to="/CV" className="cv">
+                View my CV
+              </Link>
               <a
                 href="https://github.com/Zeyad-Dev"
                 className="cv"

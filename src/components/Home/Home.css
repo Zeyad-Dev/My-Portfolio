@@ -203,3 +203,23 @@
     font-size: 16px;
   }
 }
+
+@media (max-width: 767px) {
+  .home .container .content .text {
+    text-align: center;
+  }
+  .home .container .content .text h1 {
+    margin: 4px 0;
+    line-height: 1.15;
+  }
+  .home .container .content .text p:nth-of-type(2) {
+    line-height: 1.2;
+  }
+  .home .container .content .text p:last-of-type {
+    line-height: 1.6;
+    margin: 12px 0 20px;
+  }
+  .home .container .content .profile {
+    margin-top: 40px;
+  }
+}
