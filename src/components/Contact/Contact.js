@@ -40,7 +40,7 @@ function Contact() {
                 rel="noreferrer"
               >
                 <FontAwesomeIcon icon={contact.icon} />
-                <span>{contact.label}</span>
+                <span>{contact.contactLabel}</span>
               </a>
             );
           })}

@@ -15,6 +15,8 @@ export const socialLinks = [
     label: "github.com/Zeyad-Dev",
     href: "https://github.com/Zeyad-Dev",
     icon: faGithub,
+    rail: false,
+    contactLabel: "Zeyad-Dev",
   },
   {
     key: "linkedin",
@@ -22,6 +24,8 @@ export const socialLinks = [
     label: "linkedin.com/in/zeyad-mohsen-155a84326",
     href: "https://www.linkedin.com/in/zeyad-mohsen-155a84326",
     icon: faLinkedinIn,
+    rail: false,
+    contactLabel: "LinkedIn account",
   },
   {
     key: "facebook",
@@ -29,6 +33,8 @@ export const socialLinks = [
     label: "Facebook",
     href: "https://www.facebook.com/share/1D3vUAh4CY/",
     icon: faFacebookF,
+    rail: true,
+    contactLabel: "Facebook",
   },
   {
     key: "instagram",
@@ -36,6 +42,8 @@ export const socialLinks = [
     label: "Instagram",
     href: "https://www.instagram.com/ziadmohsenofficial",
     icon: faInstagram,
+    rail: true,
+    contactLabel: "Instagram",
   },
   {
     key: "whatsapp",
@@ -43,6 +51,8 @@ export const socialLinks = [
     label: "WhatsApp",
     href: "https://wa.me/201110017230",
     icon: faWhatsapp,
+    rail: true,
+    contactLabel: "WhatsApp",
   },
   {
     key: "email",
@@ -50,8 +60,16 @@ export const socialLinks = [
     label: "ziad.mohsen557@gmail.com",
     href: "mailto:ziad.mohsen557@gmail.com",
     icon: faEnvelope,
+    rail: false,
+    contactLabel: "Mail me",
   },
 ];
+
+// Accounts shown in the fixed rail/dock. GitHub, email and LinkedIn live on
+// the Contact page instead, so they are not repeated here.
+export const railLinks = socialLinks.filter(function (social) {
+  return social.rail;
+});
 
 // Order used on the Contact page.
 export const contactOrder = ["email", "github", "linkedin"];

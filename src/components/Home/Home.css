@@ -8,9 +8,22 @@
   height: calc(100vh - 90px);
   background-color: var(--background-color1);
 }
+/* Where the social dock runs along the bottom edge, the hero stops above it and
+   grows with its content instead of being pinned, so nothing spills under it. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .home {
+    height: auto;
+    min-height: calc(100vh - 90px - var(--dock-h));
+    display: flex;
+    align-items: center;
+  }
+}
+/* On phones the hero grows with its content instead of being pinned to the
+   viewport height, so nothing (the photo included) is ever clipped. */
 @media (max-width: 767px) {
   .home {
-    height: 100%;
+    height: auto;
+    min-height: calc(100vh - 80px - var(--dock-h));
   }
 }
 
