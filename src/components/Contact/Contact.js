@@ -1,29 +1,11 @@
-import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./Contact.css";
 import { motion } from "framer-motion";
+import { socialLinks, contactOrder } from "../Data/socialData";
 
-const contacts = [
-  {
-    id: 1,
-    label: "ziad.mohsen557@gmail.com",
-    href: "mailto:ziad.mohsen557@gmail.com",
-    icon: faEnvelope,
-  },
-  {
-    id: 2,
-    label: "github.com/Zeyad-Dev",
-    href: "https://github.com/Zeyad-Dev",
-    icon: faGithub,
-  },
-  {
-    id: 3,
-    label: "linkedin.com/in/zeyad-mohsen-155a84326",
-    href: "https://www.linkedin.com/in/zeyad-mohsen-155a84326",
-    icon: faLinkedinIn,
-  },
-];
+const contacts = contactOrder
+  .map((key) => socialLinks.find((social) => social.key === key))
+  .filter(Boolean);
 
 function Contact() {
   return (
@@ -52,7 +34,7 @@ function Contact() {
           {contacts.map(function (contact) {
             return (
               <a
-                key={contact.id}
+                key={contact.key}
                 href={contact.href}
                 target="_blank"
                 rel="noreferrer"

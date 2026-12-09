@@ -1,0 +1,32 @@
+/* On narrow screens the app fills the viewport: the page scrolls inside
+   .app-main and the social dock sits below it, so nothing is ever covered. */
+@media (max-width: 1279px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    overflow: hidden;
+  }
+  .app {
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* pages fill the space above the dock instead of the old 100vh - navbar */
+  .app-main > div {
+    min-height: 100%;
+  }
+  .app-main > .home {
+    height: 100%;
+  }
+}
