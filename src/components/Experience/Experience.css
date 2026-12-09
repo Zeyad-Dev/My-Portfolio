@@ -62,6 +62,12 @@
 .experience .timeline .item .item-head h3 .company {
   color: var(--text-main-color);
 }
+@media (max-width: 767px) {
+  .experience .timeline .item .item-head h3 .company {
+    display: block;
+    margin-top: 6px;
+  }
+}
 .experience .timeline .item .item-head .period {
   color: var(--heading-color-secondary);
   font-size: 16px;

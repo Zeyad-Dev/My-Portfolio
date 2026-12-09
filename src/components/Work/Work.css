@@ -17,6 +17,8 @@
   color: var(--fff);
   cursor: pointer;
   display: none;
+  padding: 12px;
+  margin-left: -12px;
 }
 @media (max-width: 767px) {
   .work .container .filter .filter-icon {
@@ -32,22 +34,24 @@
   .work .container .filter ul {
     display: flex;
     position: absolute;
-    top: 30px;
+    top: 44px;
     left: 0;
     flex-direction: column;
     align-items: flex-start;
     z-index: 9999;
     transform: translateX(-120%);
-    transition: 0.5s;
+    visibility: hidden;
+    transition: transform 0.5s, visibility 0.5s;
   }
 
   .work .container .filter ul.active {
     transform: translateX(0);
+    visibility: visible;
   }
 }
 .work .container .main-content {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 20px;
   margin-top: 30px;
 }
@@ -121,6 +125,7 @@
   cursor: pointer;
   color: var(--fff);
   font-size: 17px;
+  padding: 11px 4px;
   transition: 0.3s;
 }
 .work .container .main-content .box .options button:hover,

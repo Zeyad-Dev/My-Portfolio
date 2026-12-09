@@ -1,6 +1,6 @@
 import { html } from "../../index";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SpecialLink from "./SpecialLink";
 import { link1, link2, link3, link4 } from "./LinksText";
 import logo from "../../assets/navbar/logo.png";
@@ -11,15 +11,21 @@ import { faBars, faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch, useSelector } from "react-redux";
 import { changeState } from "../../rtk/navbarSlice";
 
+const links = [link1, link2, link3, link4];
+
 function Navbar() {
-  const navigate = useNavigate();
+  const location = useLocation();
   const navbarState = useSelector((state) => state.navbar);
   const dispatch = useDispatch();
-  const [activeLink, setActiveLink] = useState("Home");
   const [isNight, setIsNight] = useState();
+  const segment = location.pathname.split("/")[1];
+  const activeLink = segment === "" || segment === "Home" ? link1 : segment;
   const handleClick = (e) => {
     e.preventDefault();
-    navigate("/", { replace: true });
+    dispatch(changeState(false));
+    if (location.pathname === "/") {
+      window.scrollTo(0, 0);
+    }
   };
   const handleNightMood = () => {
     setIsNight(!isNight);
@@ -50,44 +56,29 @@ function Navbar() {
           <FontAwesomeIcon
             icon={faBars}
             className="bars-icon"
+            aria-label="Open menu"
             onClick={() => {
               dispatch(changeState(!navbarState));
             }}
           />
           <ul className={navbarState ? "active-bars" : null}>
-            <li
-              onClick={() => {
-                setActiveLink(link1);
-              }}
-            >
-              <SpecialLink isActive={activeLink === link1} title={link1} />
-            </li>
-            <li
-              onClick={() => {
-                setActiveLink(link2);
-              }}
-            >
-              <SpecialLink isActive={activeLink === link2} title={link2} />
-            </li>
-            <li
-              onClick={() => {
-                setActiveLink(link3);
-              }}
-            >
-              <SpecialLink isActive={activeLink === link3} title={link3} />
-            </li>
-            <li
-              onClick={() => {
-                setActiveLink(link4);
-              }}
-            >
-              <SpecialLink isActive={activeLink === link4} title={link4} />
-            </li>
+            {links.map(function (title) {
+              return (
+                <li key={title}>
+                  <SpecialLink
+                    isActive={activeLink === title}
+                    title={title}
+                    onNavigate={() => dispatch(changeState(false))}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <FontAwesomeIcon
           className={isNight ? "night" : "light"}
           icon={isNight ? faMoon : faSun}
+          aria-label="Toggle theme"
           onClick={handleNightMood}
         />
       </div>

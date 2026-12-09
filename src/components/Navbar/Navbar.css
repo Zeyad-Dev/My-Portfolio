@@ -38,6 +38,8 @@ header .container nav .bars-icon {
   color: var(--text-main-color);
   font-size: 20px;
   display: none;
+  padding: 13px;
+  margin-right: -13px;
 }
 @media (max-width: 767px) {
   header .container nav .bars-icon {
@@ -55,19 +57,22 @@ header .container nav ul {
   header .container nav ul {
     flex-direction: column;
     position: absolute;
-    top: 130%;
-    right: 6%;
-    width: 100%;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 210px;
+    max-width: calc(100vw - 30px);
     z-index: 9999;
     overflow: hidden;
-    height: 0;
-    transition: 0.4s linear;
+    max-height: 0;
+    visibility: hidden;
+    transition: max-height 0.4s linear, visibility 0.4s;
     background-color: var(--background-color2);
     box-shadow: 7px 7px 10px -2px rgb(0 0 0 / 40%);
     border-radius: 10px;
   }
   header .container nav ul.active-bars {
-    height: 182.4px;
+    max-height: 320px;
+    visibility: visible;
   }
 }
 header .container nav ul li {
@@ -76,22 +81,31 @@ header .container nav ul li {
 
 @media (max-width: 767px) {
   header .container nav ul li {
-    padding: 10px 15px;
     width: 100%;
   }
   header .container nav ul li:not(:last-child) {
     border-bottom: 2px solid var(--text-main-color);
   }
 }
+header .container nav ul li a {
+  padding: 12px 8px;
+}
+@media (max-width: 767px) {
+  header .container nav ul li a {
+    padding: 13px 18px;
+  }
+}
 header .container .night {
   color: var(--icon);
-  margin: 0 15px;
+  margin: 0 4px;
+  padding: 11px;
   font-size: 23px;
   cursor: pointer;
 }
 header .container .light {
   color: var(--icon);
-  margin: 0 15px;
+  margin: 0 4px;
+  padding: 11px;
   font-size: 23px;
   cursor: pointer;
 }

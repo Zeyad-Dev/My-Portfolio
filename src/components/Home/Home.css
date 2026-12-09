@@ -194,3 +194,12 @@
     justify-content: center;
   }
 }
+@media (max-width: 400px) {
+  .home .container .content .text .actions {
+    gap: 12px;
+  }
+  .home .container .content .text .cv {
+    padding: 13px 20px;
+    font-size: 16px;
+  }
+}

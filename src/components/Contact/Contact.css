@@ -53,3 +53,10 @@
     gap: 14px;
   }
 }
+@media (max-width: 420px) {
+  .contact .container .links a {
+    font-size: 15px;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+}

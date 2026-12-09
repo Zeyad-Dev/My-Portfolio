@@ -3,21 +3,22 @@ import Navbar from "./components/Navbar/Navbar";
 import AnimationComponents from "./components/AinmationComponents";
 import { useEffect } from "react";
 import { html } from "./index";
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { changeState } from "./rtk/navbarSlice";
 function App() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const { pathname } = useLocation();
   useEffect(() => {
-    navigate("/", { replace: true });
     if (localStorage.getItem("mode") === "light") {
       html.classList.add("light");
     } else {
       html.classList.remove("light");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <div
       onClick={(e) => {

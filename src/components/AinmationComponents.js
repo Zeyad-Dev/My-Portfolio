@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import Home from "./Home/Home";
 import Experience from "./Experience/Experience";
 import Work from "./Work/Work";
@@ -16,6 +16,7 @@ function AnimationComponents() {
         <Route path="/Work" element={<Work />} />
         <Route path="/Work/projects/:id" element={<Details />} />
         <Route path="/Contact" element={<Contact />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AnimatePresence>
   );

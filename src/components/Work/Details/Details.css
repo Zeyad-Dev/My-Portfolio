@@ -68,6 +68,7 @@
   font-size: 18px;
   color: var(--fff2);
   margin-right: 15px;
+  margin-bottom: 12px;
 }
 .details .container .body .back {
   display: inline-block;
@@ -77,4 +78,5 @@
   font-weight: bold;
   font-size: 18px;
   color: var(--text-main-color);
+  margin-bottom: 12px;
 }

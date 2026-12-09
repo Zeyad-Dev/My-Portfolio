@@ -4,7 +4,10 @@ function SpecialLink(props) {
   const navigate = useNavigate();
   const handleClick = (e) => {
     e.preventDefault();
-    navigate(`/${props.title}`, { replace: true });
+    navigate(`/${props.title}`);
+    if (props.onNavigate) {
+      props.onNavigate();
+    }
   };
   return (
     <>
