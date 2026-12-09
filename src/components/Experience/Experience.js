@@ -1,19 +1,8 @@
-import { useEffect, useState } from "react";
 import "./Experience.css";
-import { skillsOne, skillsTwo } from "./skills";
-import Loading from "../Loading/Loading";
 import { motion } from "framer-motion";
-function Experience() {
-  const [listOne, setListOne] = useState([]);
-  const [listTwo, setListTwo] = useState([]);
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setListOne(skillsOne);
-    setListTwo(skillsTwo);
-    setLoading(false);
-  }, []);
+import { skillGroups, experienceData, educationData } from "../Data/cvData";
 
-  if (loading) return <Loading />;
+function Experience() {
   return (
     <motion.div
       className="experience"
@@ -31,29 +20,54 @@ function Experience() {
       }}
     >
       <div className="container">
-        <h2>My Skills</h2>
-      </div>
-      <div className="skills">
-        <div className="row-1">
-          {listOne.map(function (skill) {
+        <h2>Skills</h2>
+        <div className="skills">
+          {skillGroups.map(function (group) {
             return (
-              <div key={skill.id}>
-                <div className="logo">
-                  <img src={skill.src} alt={skill.title} />
-                </div>
-                <h3>{skill.title}</h3>
+              <div className="skill-group" key={group.id}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.skills.map(function (skill) {
+                    return <li key={skill}>{skill}</li>;
+                  })}
+                </ul>
               </div>
             );
           })}
         </div>
-        <div className="row-2">
-          {listTwo.map(function (skill) {
+
+        <h2>Experience</h2>
+        <div className="timeline">
+          {experienceData.map(function (job) {
             return (
-              <div key={skill.id}>
-                <div className="logo">
-                  <img src={skill.src} alt={skill.title} />
+              <div className="item" key={job.id}>
+                <div className="item-head">
+                  <h3>
+                    {job.role} <span className="company">{job.company}</span>
+                  </h3>
+                  <span className="period">{job.period}</span>
                 </div>
-                <h3>{skill.title}</h3>
+                <ul className="bullets">
+                  {job.bullets.map(function (bullet) {
+                    return <li key={bullet}>{bullet}</li>;
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        <h2>Education</h2>
+        <div className="timeline">
+          {educationData.map(function (item) {
+            return (
+              <div className="item" key={item.id}>
+                <div className="item-head">
+                  <h3>
+                    {item.degree} <span className="company">{item.school}</span>
+                  </h3>
+                  <span className="period">{item.period}</span>
+                </div>
               </div>
             );
           })}

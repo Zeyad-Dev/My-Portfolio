@@ -1,5 +1,4 @@
 import "./Home.css";
-import profile from "../../assets/Home/sample.jpg";
 import cv from "../../assets/Home/Zeyad Mohsen.pdf";
 import { motion } from "framer-motion";
 function Home() {
@@ -24,19 +23,25 @@ function Home() {
           <div className="text">
             <p>Hi, my name is </p>
             <h1>Zeyad Mohsen</h1>
-            <p>Frontend Developer</p>
+            <p>Junior Software Engineer</p>
             <p>
-              many Words for testing ui many Words for testing ui many Words for
-              testing ui many Words for testing ui many Words for testing ui
-              many Words for testing ui many Words for testing ui many Words for
-              testing ui{" "}
+              I build backend services with Node.js, Express and MongoDB, and
+              frontend interfaces with React. Computer Science graduate from
+              Cairo University, based in Giza, Egypt.
             </p>
-            <a href={cv} className="cv">
-              Download my cv
-            </a>
-          </div>
-          <div className="profile">
-            <img src={profile} alt="profile" />
+            <div className="actions">
+              <a href={cv} className="cv" download>
+                Download my CV
+              </a>
+              <a
+                href="https://github.com/Zeyad-Dev"
+                className="cv"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
           </div>
         </div>
       </div>

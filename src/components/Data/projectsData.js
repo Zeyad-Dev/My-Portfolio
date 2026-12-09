@@ -1,156 +1,22 @@
-import videoLink from "../../assets/Details/فن الاستغناء - برنامج سُكُون مع كريم.mp4";
 export const projectsData = [
   {
     id: 1,
-    name: "Project 1",
-    cover:
-      "https://cdn-images-1.medium.com/max/958/1*dbggYEdKfBg-4SqRqrkFow.png",
-    gitHub: "123",
-    demo: "456",
-    video: videoLink,
-    cat: "JS",
+    name: "Shopping Cart App",
+    date: "Oct 2024",
+    cat: "React",
+    tech: ["React", "Redux Toolkit", "React Router", "React Bootstrap"],
+    repo: "https://github.com/Zeyad-Dev/Cart-App",
     description:
-      "Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui",
-    images: [
-      {
-        id: 1,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-
-      {
-        id: 2,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 3,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 4,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 5,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 6,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 7,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 8,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 9,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-    ],
+      "A React shopping app that fetches product catalogs and detail pages from the Fake Store API, with cart additions, quantity changes, item removal and a running total.",
   },
   {
     id: 2,
-    name: "Project 2",
-    cover:
-      "https://media.licdn.com/dms/image/C4E12AQFdVr18zUa17Q/article-cover_image-shrink_720_1280/0/1624637761724?e=2147483647&v=beta&t=txL8oZw9vpsEAev7vCuRj8GQpDmbmG9FMUnRDtRzXaY",
-    gitHub: "123",
-    demo: "456",
-    video: videoLink,
-    cat: "React",
+    name: "Tasks Manager",
+    date: "Sep 2025",
+    cat: "JS",
+    tech: ["JavaScript", "HTML", "CSS", "localStorage"],
+    repo: "https://github.com/Zeyad-Dev/tasks-manger",
     description:
-      "Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui",
-    images: [
-      {
-        id: 1,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-
-      {
-        id: 2,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 3,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 4,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 5,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 6,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 7,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 8,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 9,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: "Project 3",
-    cover:
-      "https://camo.githubusercontent.com/21bb8ae3629c4852404841252c65baa38426e4c0d01a68a0f7e6fd121d4649dc/68747470733a2f2f7777772e69696d2e66722f65636f6c652d7765622f77702d636f6e74656e742f75706c6f6164732f323031372f30312f48544d4c352e6a7067",
-    gitHub: "123",
-    demo: "456",
-    video: videoLink,
-    cat: "HTML and CSS",
-    description:
-      "Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui Many Words To Testing Ui",
-    images: [
-      {
-        id: 1,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-
-      {
-        id: 2,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 3,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 4,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 5,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 6,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 7,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 8,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-      {
-        id: 9,
-        src: "https://www.liquidplanner.com/wp-content/uploads/2019/04/HiRes-17-1536x922.jpg",
-      },
-    ],
+      "A browser productivity app with localStorage-backed task lists, search and category filtering, task editing and completion, editable sticky notes, and a configurable Pomodoro timer with focus-time tracking.",
   },
 ];

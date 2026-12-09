@@ -6,6 +6,9 @@ import { faFilter } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
 import { projectsData } from "../Data/projectsData";
 import { motion } from "framer-motion";
+
+const filters = ["All", "React", "JS"];
+
 function Work() {
   const [active, setActive] = useState("All");
   const [activeFilter, setActiveFilter] = useState(false);
@@ -13,9 +16,11 @@ function Work() {
   const handleFilter = (cat) => {
     setActive(cat);
     setFilteredProjects(
-      projectsData.filter((project) => {
-        return project.cat === cat;
-      })
+      cat === "All"
+        ? projectsData
+        : projectsData.filter((project) => {
+            return project.cat === cat;
+          })
     );
   };
   const navigate = useNavigate();
@@ -47,54 +52,37 @@ function Work() {
             onClick={() => setActiveFilter(!activeFilter)}
           />
           <ul className={activeFilter ? "active" : null}>
-            <li
-              onClick={() => {
-                setActive("All");
-                setFilteredProjects(projectsData);
-              }}
-            >
-              <SpecialFilter isActive={active === "All"} title="All" />
-            </li>
-            <li
-              onClick={() => {
-                handleFilter("HTML and CSS");
-              }}
-            >
-              <SpecialFilter
-                isActive={active === "HTML and CSS"}
-                title="HTML and CSS"
-              />
-            </li>
-            <li
-              onClick={() => {
-                handleFilter("JS");
-              }}
-            >
-              <SpecialFilter isActive={active === "JS"} title="JS" />
-            </li>
-            <li
-              onClick={() => {
-                handleFilter("React");
-              }}
-            >
-              <SpecialFilter isActive={active === "React"} title="React" />
-            </li>
+            {filters.map(function (cat) {
+              return (
+                <li key={cat} onClick={() => handleFilter(cat)}>
+                  <SpecialFilter isActive={active === cat} title={cat} />
+                </li>
+              );
+            })}
           </ul>
         </div>
         <div className="main-content">
           {filteredProjects.map(function (project) {
             return (
               <div className="box" key={project.id}>
-                <div className="image">
-                  <img src={project.cover} alt={project.name} />
-                  <h2>{project.name}</h2>
-                  <div className="options">
-                    <button onClick={() => handleDetails(project.id)}>
-                      Details
-                    </button>
-                    <button>Code</button>
-                    <button>Demo</button>
-                  </div>
+                <div className="cover">
+                  <span className="cover-name">{project.name}</span>
+                  <span className="cover-meta">{project.date}</span>
+                </div>
+                <h2>{project.name}</h2>
+                <p className="description">{project.description}</p>
+                <ul className="tech">
+                  {project.tech.map(function (item) {
+                    return <li key={item}>{item}</li>;
+                  })}
+                </ul>
+                <div className="options">
+                  <button onClick={() => handleDetails(project.id)}>
+                    Details
+                  </button>
+                  <a href={project.repo} target="_blank" rel="noreferrer">
+                    Code
+                  </a>
                 </div>
               </div>
             );
